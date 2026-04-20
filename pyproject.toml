@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vertex-ai-edge-agent"
+version = "0.1.0"
+description = "Build, optimize, and deploy hardware-aware AI agents from Vertex AI to edge devices."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Emmanuel Nathaniel Agyekum-Asante"},
+]
+keywords = ["vertex-ai", "edge-ai", "tflite", "google-cloud", "machine-learning", "iot", "embedded"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+gcp = [
+    "google-cloud-aiplatform>=1.38",
+]
+tensorflow = [
+    "tensorflow>=2.14",
+]
+all = [
+    "vertex-ai-edge-agent[gcp,tensorflow]",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/emmilnath/vertex-ai-edge-agent"
+Repository = "https://github.com/emmilnath/vertex-ai-edge-agent"
+Issues = "https://github.com/emmilnath/vertex-ai-edge-agent/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

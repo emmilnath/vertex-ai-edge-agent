@@ -1,0 +1,33 @@
+# Custom hardware profiles for the Vertex AI Edge Agent Toolkit.
+#
+# Add your own devices here and load them with:
+#   profiles = load_presets("hardware_profiles/presets.yaml")
+#
+# Each profile must include: name, memory_mb, compute_tflops,
+# power_budget_watts, and supported_formats.
+
+# Example: Custom industrial sensor gateway
+industrial_sensor_v2:
+  name: "IndustrialSensor V2 (Custom)"
+  memory_mb: 512
+  compute_tflops: 0.02
+  power_budget_watts: 3
+  supported_formats:
+    - tflite
+  has_gpu: false
+  has_npu: false
+  notes: "Battery-powered industrial vibration sensor with ARM Cortex-M7."
+
+# Example: Custom drone compute module
+drone_compute_module:
+  name: "Drone Edge Compute (Jetson Xavier NX)"
+  memory_mb: 8192
+  compute_tflops: 21.0
+  power_budget_watts: 20
+  supported_formats:
+    - tensorrt
+    - tflite
+    - onnx
+  has_gpu: true
+  has_npu: false
+  notes: "Aerial compute module. Weight and power constrained."
